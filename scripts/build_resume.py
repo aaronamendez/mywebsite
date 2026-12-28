@@ -1,7 +1,7 @@
 """Builds the resume PDFs in public/.
 
   Aaron_Mendez_Resume.pdf          engineer version (IC / tech lead roles)
-  Aaron_Mendez_Resume_Founder.pdf  founder version (CTO / founding roles)
+  private/Aaron_Mendez_Resume_Founder.pdf  founder version (CTO roles), local only, not deployed
 
 Usage (needs Python 3.10+ and reportlab):
     python3 -m venv .venv && .venv/bin/pip install reportlab
@@ -21,6 +21,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
+(PUBLIC.parent / "private").mkdir(exist_ok=True)
 FONTS = "/System/Library/Fonts/Supplemental"
 pdfmetrics.registerFont(TTFont("Arial", f"{FONTS}/Arial.ttf"))
 pdfmetrics.registerFont(TTFont("Arial-Bold", f"{FONTS}/Arial Bold.ttf"))
@@ -69,7 +70,7 @@ VARIANTS = {
 		+ ["Led a small engineering team (standups, planning, architecture); also led fundraising as co-founder."],
 	},
 	"founder": {
-		"file": "Aaron_Mendez_Resume_Founder.pdf",
+		"file": "../private/Aaron_Mendez_Resume_Founder.pdf",
 		"headline": "CTO / Founding Engineer / Full-Stack Engineer",
 		"digitol_title": "Digitol Inc — CTO, Co-Founder",
 		"digitol_bullets": DIGITOL_CORE

@@ -35,9 +35,6 @@ export function Contact() {
 						<a className="btn" href="/Aaron_Mendez_Resume.pdf" target="_blank" rel="noopener">
 							Résumé (PDF)
 						</a>
-						<a className="btn" href="/Aaron_Mendez_Resume_Founder.pdf" target="_blank" rel="noopener">
-							Founder résumé (PDF)
-						</a>
 					</div>
 				</div>
 			</div>
