@@ -4,7 +4,7 @@ import { STATS } from "@/lib/content";
 const PLAYER = [
 	["Class", "Founder / CTO"],
 	["Origin", "New York, NY"],
-	["Base", "Utah"],
+	["Base", "Salt Lake City, UT"],
 	["Guild", "Digitol Inc"],
 	["Main", "TypeScript"],
 	["After hours", "Unreal Engine"],

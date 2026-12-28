@@ -15,10 +15,10 @@ export type Achievement = {
 export const ACHIEVEMENTS: Achievement[] = [
 	{ icon: "pulse", title: "Pilot Approved", desc: "evvAI approved for a pilot with one of the largest care homes in Arizona.", tier: "legendary", meta: "2026 · evvAI", isNew: true },
 	{ icon: "shield", title: "In Production", desc: "Digitol is live with real users in a handful of assisted living facilities across Michigan.", tier: "legendary", meta: "Michigan · Digitol" },
-	{ icon: "crown", title: "Co-Founder", desc: "Founded Digitol Inc and built digitol.io from an empty repo as CTO.", tier: "legendary", meta: "Apr 2024 · Digitol" },
+	{ icon: "crown", title: "Co-Founder", desc: "Co-founded Digitol Inc and led the build of digitol.io from an empty repo as CTO.", tier: "legendary", meta: "Apr 2024 · Digitol" },
 	{ icon: "coin", title: "Round Closed", desc: "Led the investor meetings and closed funding for Digitol.", tier: "legendary", meta: "Digitol" },
-	{ icon: "shield", title: "Compliance Boss", desc: "Shipped HIPAA-compliant assisted living software from scratch, survey-day ready.", tier: "epic", meta: "Digitol" },
-	{ icon: "chain", title: "Unbroken Chain", desc: "Append-only, hash-chained attestations, sealed and signed every night.", tier: "epic", meta: "evvAI" },
+	{ icon: "shield", title: "Compliance Boss", desc: "Shipped HIPAA-aligned assisted living software from scratch: audit logs, PII masking, 9-role RBAC.", tier: "epic", meta: "Digitol" },
+	{ icon: "chain", title: "Unbroken Chain", desc: "Append-only, hash-chained attestations, HMAC-sealed every night.", tier: "epic", meta: "evvAI" },
 	{ icon: "moon", title: "Night Shift", desc: "Nine AI agents coordinating a full product pipeline while I sleep.", tier: "epic", meta: "Project Ultron" },
 	{ icon: "pin", title: "Boots on the Ground", desc: "Left New York for Michigan to build Digitol alongside operators in the field.", tier: "rare", meta: "Ann Arbor, MI" },
 	{ icon: "heart", title: "Passed It On", desc: "Inspired my mom to build in tech. I still push code to her app, Jounce In.", tier: "epic", meta: "jouncein.com" },
@@ -36,7 +36,7 @@ export const STATS: { count: number; suffix?: string; label: string }[] = [
 ];
 
 export const CAREER: { when: string; org: string; href?: string; role: string; desc: string }[] = [
-	{ when: "2024 →", org: "Digitol Inc", href: "https://digitol.io", role: "CTO & Co-Founder", desc: "Remote. Built assisted living software end to end, raised funding and led the team. Now in production across a handful of Michigan facilities." },
+	{ when: "2024 →", org: "Digitol Inc", href: "https://digitol.io", role: "CTO & Co-Founder", desc: "Remote. Led the build of assisted living software, architected the AWS stack, raised funding and led the team. Now in production across a handful of Michigan facilities." },
 	{ when: "2023–24", org: "Korr", role: "Software Engineer", desc: "InsurTech, backend-heavy. Modularized the product for stability and scale." },
 	{ when: "2023", org: "TrustCheck", role: "AI Detection (side gig)", desc: "Crypto wallet security: a browser extension that detects wallet drainers. Trained their AI on attackers who got past our flags and built recognition patterns to catch future fake projects and clones." },
 	{ when: "2023", org: "Clover (Fiserv)", href: "https://www.clover.com/", role: "Software Engineer", desc: "Fiserv's point-of-sale platform for small businesses. On the Web Infrastructure Core Foundation team, shipped internal tooling and infrastructure used by many engineering teams." },

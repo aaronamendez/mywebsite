@@ -6,7 +6,7 @@ const PATH = "M880 190 C 760 60, 640 60, 560 140 S 300 250, 130 130";
 const STAGES = [
 	{ cls: "n-ny", tag: "STAGE 1", place: "New York", note: "Origin · Simulate, Clover, TrustCheck, Korr" },
 	{ cls: "n-mi", tag: "STAGE 2", place: "Ann Arbor, MI", note: "Built Digitol with operators on the ground. Now live in MI facilities." },
-	{ cls: "n-ut current", tag: "STAGE 3 · YOU ARE HERE", place: "Utah", note: "Current base · Digitol (remote), Castvela, evvAI, Keep Very Still" },
+	{ cls: "n-ut current", tag: "STAGE 3 · YOU ARE HERE", place: "Salt Lake City, UT", note: "Current base · Digitol (remote), Castvela, evvAI, Keep Very Still" },
 ];
 
 export function Route() {

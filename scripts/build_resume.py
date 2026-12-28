@@ -1,21 +1,26 @@
-"""Builds public/Aaron_Mendez_Resume.pdf.
+"""Builds the resume PDFs in public/.
+
+  Aaron_Mendez_Resume.pdf          engineer version (IC / tech lead roles)
+  Aaron_Mendez_Resume_Founder.pdf  founder version (CTO / founding roles)
 
 Usage (needs Python 3.10+ and reportlab):
     python3 -m venv .venv && .venv/bin/pip install reportlab
     .venv/bin/python scripts/build_resume.py
+
+Every claim here was checked against the code in ~/Desktop/digitol and
+~/Desktop/hustle/evv (Dec 2026). Keep it that way.
 """
 
 from pathlib import Path
 
-from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "Aaron_Mendez_Resume.pdf"
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
 FONTS = "/System/Library/Fonts/Supplemental"
 pdfmetrics.registerFont(TTFont("Arial", f"{FONTS}/Arial.ttf"))
 pdfmetrics.registerFont(TTFont("Arial-Bold", f"{FONTS}/Arial Bold.ttf"))
@@ -37,119 +42,136 @@ def link(url: str, text: str | None = None) -> str:
 
 
 def job(title: str, when: str, bullets: list[str]):
-	return KeepTogether(
-		[Paragraph(title, entry), Paragraph(when, body), *[Paragraph(f"• {b}", bullet) for b in bullets]]
-	)
+	return KeepTogether([Paragraph(title, entry), Paragraph(when, body), *[Paragraph(f"• {b}", bullet) for b in bullets]])
 
 
 def project(title: str, bullets: list[str]):
 	return KeepTogether([Paragraph(title, entry), *[Paragraph(f"• {b}", bullet) for b in bullets]])
 
 
-story = [
-	Paragraph("Aaron Mendez", name),
-	Paragraph("CTO / Founding Engineer / Full-Stack Engineer", body),
-	Paragraph("Utah | (917) 553-2969 | aaronamendez1@gmail.com", body),
-	Paragraph(
-		" | ".join(
-			[
-				link("https://github.com/aaronamendez", "GitHub"),
-				link("https://www.linkedin.com/in/aaronamendeznyc/", "LinkedIn"),
-				link("https://aaronamendez.com", "Website"),
-			]
-		),
-		body,
-	),
-	Paragraph("TECHNICAL SKILLS", head),
-	Paragraph("<b>Frontend:</b> React, Next.js, Redux, TypeScript, Tailwind, Vite, Webpack, Cypress, Jest, Playwright", body),
-	Paragraph("<b>Backend:</b> Node.js, Express, PostgreSQL, MySQL, Prisma, GraphQL, Docker, AWS (Terraform), Git", body),
-	Paragraph("<b>AI:</b> Claude (Anthropic API, Agent SDK), OpenAI, multi-agent pipelines, MediaPipe, AWS Rekognition", body),
-	Paragraph("<b>Tools:</b> Figma, Vercel, Netlify, Heroku, Stripe, Agile, HIPAA, Data Structures &amp; Algorithms, Architecture", body),
-	Paragraph("EXPERIENCE", head),
-	job(
-		"Digitol Inc — CTO, Co-Founder",
-		"Apr 2024 – Present · Remote",
-		[
-			f"Co-founded Digitol and built {link('https://digitol.io', 'digitol.io')} from scratch: HIPAA-compliant assisted living software (eMAR, "
-			"care plans, incidents, staffing, compliance), in production across a handful of Michigan facilities.",
-			"Worked directly with facility operators to shape the product; owned the entire stack: React (Vite), "
-			"Node.js, PostgreSQL, AWS (Terraform).",
-			"Integrated AI (ChatGPT) for report automation and secure document generation, plus AI capture that "
-			"turns photos of Rx labels and intake packets into pre-filled records with human sign-off.",
-			"Built a custom invoice engine, billing automation, audit logging, PII masking and RBAC.",
-			"Led investor meetings, closed funding, ran standups, and built internal tooling + marketing page.",
-		],
-	),
-	job(
-		"Korr — Software Engineer",
-		"Nov 2023 – Apr 2024 · New York, NY (Hybrid)",
-		[
-			"Contributed to InsurTech product development with strong backend focus.",
-			"Enhanced product stability through modularization and scalable architecture.",
-		],
-	),
-	job(
-		f"Clover (Fiserv) — Software Engineer",
-		"Jan 2023 – Nov 2023 · New Jersey, United States (Hybrid)",
-		[
-			"Built internal tooling in the Web Infrastructure Core Foundation team.",
-			"Shipped production-grade infrastructure components for multiple engineering teams.",
-		],
-	),
-	job(
-		"TrustCheck — AI Detection Engineer (Part-time)",
-		"2023 · Remote · Crypto wallet security, alongside Clover",
-		[
-			"Trained the detection AI behind TrustCheck's browser extension, which flags crypto wallet drainers.",
-			"Studied attackers who slipped past our flags and turned their techniques into training data.",
-			"Developed recognition patterns to catch future fake projects and cloned sites faster.",
-		],
-	),
-	job(
-		"Simulate (Series B) — Office Manager",
-		"Jul 2019 – Oct 2021 · New York, NY",
-		[
-			"Reported to CEO during scaling of the Nuggs brand; reduced ops costs and supported hiring for key roles.",
-		],
-	),
-	Paragraph("PROJECTS", head),
-	project(
-		f"{link('https://castvela.com', 'Castvela')} — Founder, Full-Stack Engineer · {link('https://castvela.com', 'castvela.com')}",
-		[
-			"Marketplace matching indie studios with Twitch, YouTube and Kick streamers via key and paid campaigns.",
-			"Studio verification via Steam page code or domain email; streamer sign-in via platform OAuth.",
-			"Stripe escrow released on studio approval; per-streamer keys with live-stream checks; AI clip editing.",
-		],
-	),
-	project(
-		f"{link('https://evvai.vercel.app/', 'evvAI')} — Creator, Full-Stack Engineer · {link('https://evvai.vercel.app/', 'evvai.vercel.app')}",
-		[
-			"Medicaid presence verification; approved for a pilot with one of Arizona's largest care homes.",
-			"Kiosk check-ins: live snapshot, geofence, passkey-bound devices, MediaPipe + Rekognition.",
-			"SHA-256 hash chain with signed nightly seals; 837P claims scoring with Claude review.",
-		],
-	),
-	project(
-		f"{link('https://underdogdevs.dev', 'underdogdevs.dev')} — Full-Stack Developer",
-		[
-			"Replaced Okta with Auth0 across stack, cutting auth costs by 30%.",
-			"Led engineering meetings, reviewed PRs, shipped new feature roadmap with stakeholders.",
-		],
-	),
-	Paragraph("EDUCATION", head),
-	Paragraph("<b>BloomTech (formerly Lambda School) — Full Stack Web Development</b>", body),
-	Paragraph("Oct 2021 – Apr 2022 • Led 80+ student study group and hosted weekly tech talks.", body),
+DIGITOL_CORE = [
+	f"Co-founded {link('https://digitol.io', 'digitol.io')}: multi-tenant, HIPAA-aligned assisted living SaaS (eMAR, med pass, "
+	"narcotic counts, care schedules, incidents, staffing, compliance), live in a handful of Michigan facilities.",
+	"Architected serverless AWS in Terraform (3 envs): TypeScript/Express on Lambda, Step Functions, EventBridge, "
+	"S3/CloudFront, MySQL (PlanetScale) via Prisma; 500+ REST endpoints.",
+	"Shipped AI document capture with OpenAI vision: photos of Rx labels and intake packets become pre-filled records "
+	"with per-field confidence scores and caregiver sign-off.",
+	"Built RBAC (9 roles + per-facility permissions), PII masking with audited unmask, audit logging, Stripe subscription "
+	"billing, an invoice engine, and an automated staffing coverage-gap engine.",
 ]
 
-doc = SimpleDocTemplate(
-	str(OUT),
-	pagesize=letter,
-	leftMargin=0.85 * inch,
-	rightMargin=0.85 * inch,
-	topMargin=0.45 * inch,
-	bottomMargin=0.4 * inch,
-	title="Aaron Mendez — Resume",
-	author="Aaron Mendez",
-)
-doc.build(story)
-print(f"wrote {OUT} ({doc.page} page{'s' if doc.page != 1 else ''})")
+VARIANTS = {
+	"engineer": {
+		"file": "Aaron_Mendez_Resume.pdf",
+		"headline": "Senior Full-Stack Engineer · Tech Lead",
+		"digitol_title": "Digitol Inc — Co-Founder &amp; Lead Engineer",
+		"digitol_bullets": DIGITOL_CORE
+		+ ["Led a small engineering team (standups, planning, architecture); also led fundraising as co-founder."],
+	},
+	"founder": {
+		"file": "Aaron_Mendez_Resume_Founder.pdf",
+		"headline": "CTO / Founding Engineer / Full-Stack Engineer",
+		"digitol_title": "Digitol Inc — CTO, Co-Founder",
+		"digitol_bullets": DIGITOL_CORE
+		+ ["Led investor meetings and closed funding; led the engineering team, ran standups and set the roadmap."],
+	},
+}
+
+
+def build(v: dict) -> None:
+	story = [
+		Paragraph("Aaron Mendez", name),
+		Paragraph(v["headline"], body),
+		Paragraph("Salt Lake City, UT · Open to remote | (917) 553-2969 | aaronamendez1@gmail.com", body),
+		Paragraph(
+			" | ".join(
+				[
+					link("https://github.com/aaronamendez", "GitHub"),
+					link("https://www.linkedin.com/in/aaronamendeznyc/", "LinkedIn"),
+					link("https://aaronamendez.com", "Website"),
+				]
+			),
+			body,
+		),
+		Paragraph("TECHNICAL SKILLS", head),
+		Paragraph("<b>Languages &amp; frontend:</b> TypeScript, JavaScript, React, Next.js, Redux, React Query, Tailwind, Vite", body),
+		Paragraph("<b>Backend &amp; data:</b> Node.js, Express, MySQL (PlanetScale), PostgreSQL, Prisma, GraphQL, REST, Stripe", body),
+		Paragraph("<b>Cloud &amp; security:</b> AWS (Lambda, Step Functions, S3, CloudFront), Terraform, Docker, Vercel, WebAuthn", body),
+		Paragraph("<b>AI &amp; testing:</b> OpenAI, Claude API + Agent SDK, MediaPipe, Rekognition, Vitest, Jest, Playwright", body),
+		Paragraph("EXPERIENCE", head),
+		job(v["digitol_title"], "Apr 2024 – Present · Remote", v["digitol_bullets"]),
+		job(
+			"Korr — Software Engineer",
+			"Nov 2023 – Apr 2024 · New York, NY (Hybrid)",
+			[
+				"Backend-focused engineer on an InsurTech product; modularized core services for stability and scale.",
+			],
+		),
+		job(
+			"Clover (Fiserv) — Software Engineer",
+			"Jan 2023 – Nov 2023 · New Jersey (Hybrid)",
+			[
+				"Web Infrastructure Core Foundation team: built internal tooling used across engineering.",
+				"Shipped production infrastructure components relied on by multiple engineering teams.",
+			],
+		),
+		job(
+			"TrustCheck — AI Detection Engineer (Part-time)",
+			"2023 · Remote · Crypto wallet security, alongside Clover",
+			[
+				"Trained the detection AI behind TrustCheck's browser extension, which flags crypto wallet drainers.",
+				"Studied attackers who slipped past our flags and turned their techniques into training data.",
+				"Developed recognition patterns to catch future fake projects and cloned sites faster.",
+			],
+		),
+		job(
+			"Simulate (Series B) — Office Manager",
+			"Jul 2019 – Oct 2021 · New York, NY",
+			["Reported to CEO during scaling of the Nuggs brand; reduced ops costs and supported hiring for key roles."],
+		),
+		Paragraph("PROJECTS", head),
+		project(
+			f"{link('https://castvela.com', 'Castvela')} — Founder · {link('https://castvela.com', 'castvela.com')} · Pre-launch",
+			[
+				"Marketplace matching indie game studios with Twitch, YouTube and Kick streamers; waitlist open.",
+				"Designed Steam-based studio verification, creator OAuth, and Stripe escrow released on approval.",
+			],
+		),
+		project(
+			f"{link('https://evvai.vercel.app/', 'evvAI')} — Creator · {link('https://evvai.vercel.app/', 'evvai.vercel.app')} · "
+			"Next.js, Prisma, PlanetScale, Auth.js",
+			[
+				"Medicaid presence verification; approved for a pilot with one of Arizona's largest care homes.",
+				"Kiosk check-ins: live snapshot, geofence, WebAuthn passkey-bound devices, MediaPipe + Rekognition.",
+				"Append-only SHA-256 hash chain, HMAC-sealed nightly; 837P claims scoring with Claude review.",
+			],
+		),
+		project(
+			f"{link('https://underdogdevs.dev', 'underdogdevs.dev')} — Full-Stack Developer",
+			["Replaced Okta with Auth0 across the stack, cutting auth costs 30%; led eng meetings and reviewed PRs."],
+		),
+		Paragraph("EDUCATION", head),
+		Paragraph("<b>BloomTech (formerly Lambda School) — Full Stack Web Development</b>", body),
+		Paragraph("Oct 2021 – Apr 2022 • Led 80+ student study group and hosted weekly tech talks.", body),
+	]
+
+	out = PUBLIC / v["file"]
+	doc = SimpleDocTemplate(
+		str(out),
+		pagesize=letter,
+		leftMargin=0.85 * inch,
+		rightMargin=0.85 * inch,
+		topMargin=0.45 * inch,
+		bottomMargin=0.4 * inch,
+		title="Aaron Mendez — Resume",
+		author="Aaron Mendez",
+	)
+	doc.build(story)
+	pages = doc.page
+	print(f"wrote {out.name} ({pages} page{'s' if pages != 1 else ''})")
+	if pages != 1:
+		raise SystemExit(f"{out.name} is {pages} pages; trim it back to one.")
+
+
+for variant in VARIANTS.values():
+	build(variant)

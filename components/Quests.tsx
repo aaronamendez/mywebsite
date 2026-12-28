@@ -93,11 +93,12 @@ export function Quests() {
 					list={[
 						"eMAR and med pass: scheduled and PRN doses, narcotic counts, every dose timestamped and e-signed",
 						"AI capture: photo of an Rx label or intake packet → pre-filled record, human sign-off required",
-						"Incidents, care plans, staff scheduling and credential tracking in one login",
+						"Incidents, care schedules, staff scheduling and credential tracking in one login",
 						"Audit log, PII masking and server-enforced role-based access for each facility",
+						"Serverless AWS in Terraform across 3 environments: Lambda, Step Functions, EventBridge, 500+ API endpoints",
 						"Led investor meetings, closed funding, ran the team's standups",
 					]}
-					chips={["React (Vite)", "Node.js", "PostgreSQL", "AWS", "Terraform", "AI document capture", "HIPAA"]}
+					chips={["React (Vite)", "TypeScript", "Node.js", "MySQL (PlanetScale)", "AWS Lambda", "Step Functions", "Terraform", "OpenAI vision", "HIPAA"]}
 					link={{ href: "https://digitol.io", label: "digitol.io" }}
 					vis={
 						<div className="quest-vis">
@@ -111,7 +112,7 @@ export function Quests() {
 				>
 					<p>
 						One platform for a whole assisted living facility: eMAR, resident care, incidents, staffing and compliance.
-						It&apos;s simple enough for caregivers and serious enough for survey day. I built it from an empty repo and
+						It&apos;s simple enough for caregivers and serious enough for survey day. I led the build from an empty repo and
 						spent time on the ground with Michigan operators while building it. Today it&apos;s live with real users in a
 						handful of Michigan facilities.
 					</p>
@@ -175,7 +176,7 @@ export function Quests() {
 					list={[
 						"Three signals in under 2 seconds: a live snapshot (never an upload), location inside the geofence, and a registered device",
 						"Three-angle face capture tracked on-device with MediaPipe; kiosks enrolled with passkeys",
-						"Server-set timestamps and an append-only SHA-256 chain, sealed and signed every night",
+						"Server-set timestamps and an append-only SHA-256 chain, HMAC-sealed every night",
 						"Claims scoring for CSV / 837P with explainable reason codes; Claude gives a second opinion on pseudonymised data",
 					]}
 					chips={["Next.js", "TypeScript", "Prisma", "PlanetScale", "Auth.js", "Rekognition", "Claude", "Vercel"]}
