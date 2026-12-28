@@ -89,7 +89,7 @@ export function Quests() {
 					type="Main quest"
 					status={{ kind: "live", label: "In production · MI" }}
 					title={<h3>Digitol</h3>}
-					role="CTO & Co-Founder · Apr 2024 – Present · Ann Arbor, MI"
+					role="CTO & Co-Founder · Apr 2024 – Present · Remote"
 					list={[
 						"eMAR and med pass: scheduled and PRN doses, narcotic counts, every dose timestamped and e-signed",
 						"AI capture: photo of an Rx label or intake packet → pre-filled record, human sign-off required",
@@ -112,8 +112,57 @@ export function Quests() {
 					<p>
 						One platform for a whole assisted living facility: eMAR, resident care, incidents, staffing and compliance.
 						It&apos;s simple enough for caregivers and serious enough for survey day. I built it from an empty repo and
-						moved to Michigan to build it next to operators on the ground. Today it&apos;s live with real users in a
+						spent time on the ground with Michigan operators while building it. Today it&apos;s live with real users in a
 						handful of Michigan facilities.
+					</p>
+				</Quest>
+
+				<Quest
+					id="q-castvela"
+					type="Main quest"
+					status={{ kind: "soon", label: "Waitlist open" }}
+					title={<h3>Castvela</h3>}
+					role="Founder · Marketplace matching indie games with streamers"
+					list={[
+						"Studios verify with a code on their Steam page or a studio-domain email",
+						"Streamers sign in with Twitch, YouTube or Kick OAuth, so audience numbers come straight from the platform",
+						"Free key campaigns: one key per signed-in streamer, with a check that they actually went live with the game",
+						"Paid sponsorships held in Stripe escrow and released only after the studio approves the stream",
+						"AI clip tools: captions and full edits (reframe, zoom, hook title) on a token plan",
+					]}
+					chips={["Marketplace", "Stripe escrow", "Twitch / YouTube / Kick OAuth", "Steam", "AI clips"]}
+					link={{ href: "https://castvela.com", label: "castvela.com" }}
+					vis={
+						<div className="quest-vis">
+							<VisBar>match_queue.json</VisBar>
+							<ol className="matches">
+								{[
+									{ game: "Hollow Lanterns", genre: "cozy sim", who: "@ember_plays", plat: "Twitch", st: "live", lbl: "LIVE · verified" },
+									{ game: "Rift Runners", genre: "roguelike", who: "@pixelmoth", plat: "YouTube", st: "escrow", lbl: "escrow · awaiting approval" },
+									{ game: "Rift Runners", genre: "roguelike", who: "@kicknkai", plat: "Kick", st: "paid", lbl: "approved · paid out" },
+									{ game: "Hollow Lanterns", genre: "cozy sim", who: "@slowburn_tv", plat: "Twitch", st: "key", lbl: "key issued" },
+								].map((m) => (
+									<li key={m.who} className={`match ${m.st}`}>
+										<span className="m-game">
+											{m.game} <em>{m.genre}</em>
+										</span>
+										<span className="m-arrow">→</span>
+										<span className="m-who">
+											{m.who} <em>{m.plat}</em>
+										</span>
+										<span className="m-st">{m.lbl}</span>
+									</li>
+								))}
+							</ol>
+							<p className="vis-note mono">&gt; illustrative campaigns · real ones appear at launch</p>
+						</div>
+					}
+				>
+					<p>
+						<b>Get your game in front of real players, affordably.</b> Indie studios can&apos;t afford big influencer
+						deals, and smaller streamers are hungry for games worth playing. Castvela matches them. Studios hand out keys
+						or run paid campaigns, and creators go live and get paid once the stream is approved. I&apos;m an indie dev
+						myself, so I&apos;m building the tool I want.
 					</p>
 				</Quest>
 
@@ -236,25 +285,6 @@ export function Quests() {
 				</Quest>
 
 				<div className="mini-quests">
-					<article className="mini reveal">
-						<div className="quest-top">
-							<span className="q-type">Side quest</span>
-							<span className="q-status soon">
-								<i /> In build
-							</span>
-						</div>
-						<div className="mini-head">
-							<span className="mini-icon">
-								<Icon name="wave" />
-							</span>
-							<h3>StreamerLoom</h3>
-						</div>
-						<p>
-							A platform that connects streamers with indie devs. I&apos;m an indie dev myself, so I&apos;m building the
-							tool I want: one place where small games find the creators who&apos;ll play them on stream.
-						</p>
-						<QuestLink href="https://streamerloom.com" label="streamerloom.com" />
-					</article>
 					<article className="mini reveal">
 						<div className="quest-top">
 							<span className="q-type">Co-op</span>

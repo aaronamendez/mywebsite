@@ -38,8 +38,8 @@ export function Hero() {
 					<p className="lede">
 						I build companies end to end: the architecture, the product, the team and the pitch. Co-founder of{" "}
 						<b>Digitol</b>, assisted living software running in production across Michigan facilities. Builder of{" "}
-						<b>evvAI</b>, now approved for a pilot with one of Arizona&apos;s largest care homes. Off the clock I&apos;m
-						building StreamerLoom, running AI agents that work while I sleep, and making a game in Unreal.
+						<b>evvAI</b>, now approved for a pilot with one of Arizona&apos;s largest care homes. Founder of <b>Castvela</b>, a
+						marketplace matching indie games with streamers. Off the clock I&apos;m running AI agents that work while I sleep, and making a game in Unreal.
 					</p>
 					<div className="hero-actions">
 						<a className="btn btn-primary" href="#quests">

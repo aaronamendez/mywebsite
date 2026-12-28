@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 	metadataBase: new URL("https://aaronamendez.com"),
 	title: "Aaron Mendez · Founder & CTO",
 	description:
-		"Aaron Mendez: founder, CTO and full-stack engineer. Co-founder of Digitol (assisted living software, live in Michigan), builder of evvAI, Project Ultron, StreamerLoom, and Keep Very Still.",
+		"Aaron Mendez: founder, CTO and full-stack engineer. Co-founder of Digitol (assisted living software, live in Michigan), founder of Castvela, builder of evvAI, Project Ultron, and Keep Very Still.",
 	openGraph: {
 		title: "Aaron Mendez · Founder & CTO",
-		description: "Achievements unlocked: Digitol, evvAI, Project Ultron, Keep Very Still. NYC → Michigan → Utah.",
+		description: "Achievements unlocked: Digitol, Castvela, evvAI, Project Ultron, Keep Very Still. NYC → Michigan → Utah.",
 		images: ["/assets/moshed1.jpeg"],
 	},
 };
