@@ -102,18 +102,19 @@ def build(v: dict) -> None:
 		Paragraph("EXPERIENCE", head),
 		job(v["digitol_title"], "Apr 2024 – Present · Remote", v["digitol_bullets"]),
 		job(
-			"Korr — Software Engineer",
+			"Korr (InsurTech) — Software Engineer",
 			"Nov 2023 – Apr 2024 · New York, NY (Hybrid)",
 			[
-				"Backend-focused engineer on an InsurTech product; modularized core services for stability and scale.",
+				"Helped rebuild the full frontend on a component-configuration system so the product scales across clients.",
+				"Owned work well beyond the frontend, including data migration scripts, and helped scale them.",
 			],
 		),
 		job(
 			"Clover (Fiserv) — Software Engineer",
 			"Jan 2023 – Nov 2023 · New Jersey (Hybrid)",
 			[
-				"Web Infrastructure Core Foundation team: built internal tooling used across engineering.",
-				"Shipped production infrastructure components relied on by multiple engineering teams.",
+				"Web Infrastructure team: cross-team problem solver for issues other teams couldn't resolve on their own.",
+				"Built internal tooling and shipped production infrastructure components used by multiple engineering teams.",
 			],
 		),
 		job(
