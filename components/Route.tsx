@@ -1,7 +1,7 @@
 import { SectionHead } from "./SectionHead";
 import { CAREER } from "@/lib/content";
 
-const PATH = "M880 190 C 760 60, 640 60, 560 140 S 300 250, 130 130";
+const PATH = "M120 190 C 240 60, 360 60, 440 140 S 700 20, 870 130";
 
 const STAGES = [
 	{ cls: "n-ny", tag: "STAGE 1", place: "New York", note: "Origin · Simulate, Clover, TrustCheck, Korr" },
@@ -20,7 +20,7 @@ export function Route() {
 				<div className="map reveal">
 					<svg className="map-svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
 						<defs>
-							<linearGradient id="routeGrad" x1="1" x2="0">
+							<linearGradient id="routeGrad" x1="0" x2="1">
 								<stop offset="0" stopColor="#ff3d8b" />
 								<stop offset=".5" stopColor="#b07cff" />
 								<stop offset="1" stopColor="#5cf2ff" />

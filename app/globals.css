@@ -1369,9 +1369,9 @@ a {
 	box-shadow: 0 0 16px var(--cyan);
 }
 /* positions match the SVG path endpoints (viewBox 1000x300 inside a 20px inset) */
-.n-ny { left: 88%; top: calc(20px + 63.3% * 0.88 - 8px); }
-.n-mi { left: 56%; top: calc(20px + 46.6% * 0.88 - 8px); }
-.n-ut { left: 13%; top: calc(20px + 43.3% * 0.88 - 8px); }
+.n-ny { left: 12%; top: calc(20px + 63.3% * 0.88 - 8px); }
+.n-mi { left: 44%; top: calc(20px + 46.6% * 0.88 - 8px); }
+.n-ut { left: 87%; top: calc(20px + 43.3% * 0.88 - 8px); }
 .n-ny .node-dot { border-color: var(--magenta); box-shadow: 0 0 16px var(--magenta); }
 .n-mi .node-dot { border-color: var(--violet); box-shadow: 0 0 16px var(--violet); }
 .node.current .pix {
